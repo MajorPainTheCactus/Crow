@@ -236,6 +236,10 @@ namespace crow
         /// Call the after handle middleware and send the write the response to the connection.
         void complete_request()
         {
+            // A response ended after the handler returned (res.end() from another thread) runs this from
+            // complete_request_handler_, whose closure holds the connection's last shared_ptr; prepare_buffers()
+            // nulls that handler, which would destroy the connection mid-call.
+            auto self = this->shared_from_this();
             CROW_LOG_INFO << "Response: " << this << ' ' << req_.raw_url << ' ' << res.code << ' ' << close_connection_;
             res.is_alive_helper_ = nullptr;
 
