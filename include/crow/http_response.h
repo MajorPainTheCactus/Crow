@@ -199,6 +199,8 @@ namespace crow
             headers.clear();
             completed_ = false;
             file_info = static_file_info{};
+            skip_body = false;
+            manual_length_header = false;
         }
 
         /// Return a "Temporary Redirect" response.
@@ -261,11 +263,11 @@ namespace crow
                     body = "";
                     manual_length_header = true;
                 }
+                // The handler may destroy this response: a response ended after its route handler returned holds the
+                // connection's last reference, so clear() resets the flags the handler writes the head with.
                 if (complete_request_handler_)
                 {
                     complete_request_handler_();
-                    manual_length_header = false;
-                    skip_body = false;
                 }
             }
         }
