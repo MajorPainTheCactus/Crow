@@ -139,6 +139,7 @@ Crow defines the following status codes:
 415 Unsupported Media Type
 416 Range Not Satisfiable
 417 Expectation Failed
+421 Misdirected Request
 423 Locked (WebDav)
 424 Failed Dependency (WebDav)
 

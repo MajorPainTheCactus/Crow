@@ -199,6 +199,7 @@ namespace crow
         UNSUPPORTED_MEDIA_TYPE        = 415,
         RANGE_NOT_SATISFIABLE         = 416,
         EXPECTATION_FAILED            = 417,
+        MISDIRECTED_REQUEST           = 421,
 
         WEBDAV_PRECONDITION_FAILED    = 412,
         WEBDAV_REQUEST_URI_TOO_LONG   = 414,
