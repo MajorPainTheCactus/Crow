@@ -44,7 +44,9 @@ namespace crow
             switch (self->header_building_state)
             {
                 case 0:
-                    if (!self->header_value.empty())
+                    // A header with an empty value ("Host:") is still a header: keyed on the field, as
+                    // on_headers_complete does, so it is not dropped.
+                    if (!self->header_field.empty())
                     {
                         self->req.headers.emplace(std::move(self->header_field), std::move(self->header_value));
                     }
