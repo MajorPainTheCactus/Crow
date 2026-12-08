@@ -214,12 +214,15 @@ namespace crow // NOTE: Already documented in "crow/app.h"
             };
 
             /// Send data through the socket.
+            ///
+            /// The handler watches the connection itself, not anchor_: its lock keeps the connection alive while the
+            /// handler runs, which a last shared_ptr released on another thread would otherwise destroy under it.
             template<typename CompletionHandler>
             void dispatch(CompletionHandler&& handler)
             {
                 asio::dispatch(adaptor_.get_io_context(),
                                WeakWrappedMessage<typename std::decay<CompletionHandler>::type>{
-                                 std::forward<CompletionHandler>(handler), anchor_});
+                                 std::forward<CompletionHandler>(handler), this->weak_from_this()});
             }
 
             /// Send data through the socket and return immediately.
@@ -228,7 +231,7 @@ namespace crow // NOTE: Already documented in "crow/app.h"
             {
                 asio::post(adaptor_.get_io_context(),
                            WeakWrappedMessage<typename std::decay<CompletionHandler>::type>{
-                             std::forward<CompletionHandler>(handler), anchor_});
+                             std::forward<CompletionHandler>(handler), this->weak_from_this()});
             }
 
             /// Send a "Ping" message.
